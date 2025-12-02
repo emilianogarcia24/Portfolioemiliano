@@ -1,0 +1,550 @@
+/* Variables de Colores */
+:root {
+    --color-primary: #FFFFFF;        /* Blanco Limpio */
+    --color-secondary: #F5F5F5;      /* Gris Muy Claro */
+    --color-text: #333333;           /* Negro/Gris Oscuro para el Texto */
+    --color-accent: #0077B6;         /* Azul Marino para el Contraste */
+    --color-shadow: rgba(0, 0, 0, 0.1);
+}
+
+/* Estilos Generales y Tipografía */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; /* Fuente moderna y legible */
+    line-height: 1.6;
+    background-color: var(--color-primary);
+    color: var(--color-text);
+    scroll-behavior: smooth;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px; /* Ancho máximo para el diseño "desktop" */
+    margin: 0 auto;
+}
+
+.section-padding {
+    padding: 80px 0;
+}
+
+h1, h2, h3, h4 {
+    margin-bottom: 20px;
+    font-weight: 300; /* Minimalismo: fuente delgada */
+}
+
+/* --- 1. Encabezado (Header) --- */
+.header-fixed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--color-primary);
+    border-bottom: 1px solid var(--color-secondary);
+    z-index: 1000;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+.header-content h1 {
+    font-size: 1.2em;
+    margin-bottom: 0;
+    color: var(--color-accent);
+}
+
+.header-content nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.header-content nav ul li a {
+    text-decoration: none;
+    color: var(--color-text);
+    margin-left: 20px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.header-content nav ul li a:hover {
+    color: var(--color-accent);
+}
+
+/* --- 2. Sección Principal (Main) --- */
+.main-section {
+    padding-top: 150px; /* Espacio para el header fijo */
+    height: 100vh; /* Opcional: que ocupe todo el alto de la vista */
+    background-size: cover;
+    background-position: center;
+    color: var(--color-primary); /* Texto blanco sobre imagen de fondo */
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* Sombra para que el texto sea legible sobre la imagen */
+.main-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4); /* Oscurecer el fondo */
+}
+
+.main-content {
+    position: relative; /* Asegura que el contenido esté sobre el overlay */
+    max-width: 700px;
+    padding: 20px;
+}
+
+.intro-text {
+    font-size: 3.2em;
+    margin-bottom: center;
+    font-family: Arial, Helvetica, sans-serif
+}
+
+.main-content h2 {
+    font-size: 6em;
+    margin-bottom: 15px;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif
+}
+
+.subtitle-text {
+    font-size: 1.5em;
+    opacity: 0.8;
+    font-family: Arial, Helvetica, sans-serif
+}
+
+/* --- 3. Proyectos (Portafolio Grid) - Diseño de Cajas --- */
+
+#proyectos {
+    /* 1. Definimos la imagen de fondo */
+    background-image: url('assets/images/seleccio_fondo.jpg');
+    
+    /* 2. Aseguramos que la imagen cubra toda la sección */
+    background-size: cover;
+    
+    /* 3. Centramos la imagen */
+    background-position: center;
+    
+    /* 4. Establecemos la posición relativa para que el overlay funcione */
+    position: relative;
+    
+    /* 5. Aseguramos que el texto sea blanco para que destaque sobre el fondo */
+    color: var(--color-primary); 
+    
+    padding: 80px 0; /* Mantenemos el padding para el espacio */
+}
+
+/* 6. Añadimos un OVERLAY (capa oscura) para mejorar la legibilidad del texto blanco */
+#proyectos::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5); /* Overlay oscuro con 50% de opacidad */
+    z-index: 1; /* El z-index es crucial */
+}
+
+/* 7. Aseguramos que el contenido esté por encima del overlay */
+#proyectos .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* Separador Azul ("mancha de pintura sutil") */
+.blue-separator {
+    height: 3px;
+    width: 100px;
+    background-color: var(--color-accent);
+    margin: 50px auto; /* Centrado y espacio */
+    border-radius: 2px;
+}
+
+/* Estilo para todas las cajas de proyecto */
+.project-box, .complex-box {
+    background-color: var(--color-primary);
+    border: 1px solid var(--color-text);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px var(--color-shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
+    height: 100%; /* Para que los grids mantengan la altura de la caja */
+}
+
+/* Efecto Sutil al Pasar el Ratón (Interactividad) */
+.project-box:hover, .complex-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+.project-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    cursor: pointer; /* Indica que la imagen es interactiva */
+}
+
+.description {
+    font-size: 1em;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+/* --- Grids --- */
+
+/* Primera Sección: 1 Columna (Responsiva por defecto) */
+.project-grid-1col {
+    display: grid;
+    grid-template-columns: 1fr; /* Una columna siempre */
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.project-large-box {
+    display: flex; /* Usamos Flexbox dentro de la caja para combinar texto/imagen */
+    gap: 30px;
+    align-items: center;
+    text-align: center;
+}
+.project-large-box h4 {
+    font-size: 6em;
+    color:var(--color-text);
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+}
+
+.project-large-box .project-image {
+    width: 50%;
+    margin-bottom: 0;
+}
+
+.project-large-box .project-info {
+    width: 50%;
+}
+
+/* Segunda y Tercera Sección: 3 Columnas */
+.project-grid-3col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* 3 columnas en desktop, se ajusta en móvil */
+    gap: 30px;
+    margin-bottom: 40px;
+    color: var(--color-accent)
+}
+
+h4 {
+  /* Establece la línea divisoria: grosor, estilo y color */
+  border-bottom: 3px solid #ccc; 
+  
+  /* Opcional: Añadir espacio debajo del borde para separarlo del texto siguiente */
+  padding-bottom: 5px; 
+  
+  /* Opcional: Añadir espacio debajo del subtítulo y la línea */
+  margin-bottom: 20px; 
+}
+
+/* Estilos para la Caja Compleja (Tercera Sección) */
+.complex-box h4 {
+    border-bottom: 2px solid var(--color-accent);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    color:var(--color-accent)
+}
+
+.sub-project {
+    font-family: Arial, Helvetica, sans-serif;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px dashed var(--color-secondary);
+}
+.sub-project h5{
+    font-size: 1.1rem; /* Ejemplo: 24px */
+    color: #000000; /* Opcional: para destacarlo */
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif
+}
+h5 {
+  /* Establece la línea divisoria: grosor, estilo y color */
+  border-bottom: 3px solid #ccc; 
+  
+  /* Opcional: Añadir espacio debajo del borde para separarlo del texto siguiente */
+  padding-bottom: 5px; 
+  
+  /* Opcional: Añadir espacio debajo del subtítulo y la línea */
+  margin-bottom: 20px; 
+}
+.sub-project p{
+    font-size: 0,3rem;
+    color:var(--color-text);
+    text-align: justify;
+}
+
+.sub-project:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+/* --- Botones y Enlaces --- */
+.btn-primary {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.3s, transform 0.2s;
+    font-weight: 500;
+}
+
+.btn-primary:hover {
+    background-color: #005A8D; /* Azul más oscuro al hover */
+    transform: scale(1.02);
+}
+
+/* --- 4. Sección "Sobre Mí" (Con Imagen de Fondo) --- */
+#sobre-mi {
+    /* Aplicamos la imagen de fondo */
+    background-image: url('assets/images/fondo_sobremi.jpg');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    padding: 80px 0;
+    color: var(--color-primary); /* Texto blanco para legibilidad */
+}
+
+/* Overlay Oscuro para "Sobre Mí" */
+#sobre-mi::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6); /* Capa oscura (60% opacidad) */
+    z-index: 1; /* El z-index es importante */
+}
+
+/* Aseguramos que el contenido esté por encima del overlay */
+#sobre-mi .container {
+    position: relative;
+    z-index: 2;
+}
+
+.about-content {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    text-align: left;
+}
+
+.profile-photo {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 50%;
+    /* El borde azul marino destaca en el fondo oscuro */
+    border: 5px solid var(--color-accent); 
+    flex-shrink: 0;
+}
+
+
+.bio-text p {
+    margin-bottom: 15px;
+}
+
+/* --- 5. Pie de Página (Footer) --- */
+footer {
+    background-color: #222;
+    color: var(--color-secondary);
+    padding: 40px 0 10px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #444;
+}
+
+.footer-content h4 {
+    color: var(--color-primary);
+    margin-bottom: 15px;
+}
+
+/* Redes Sociales */
+.social-links a {
+    display: block;
+    color: var(--color-accent);
+    text-decoration: none;
+    margin-bottom: 8px;
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: var(--color-primary);
+}
+
+/* Formulario de Contacto */
+.contact-form-box {
+    width: 50%;
+}
+
+.contact-form-box input[type="text"],
+.contact-form-box input[type="email"],
+.contact-form-box textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #444;
+    background-color: #333;
+    color: var(--color-primary);
+    border-radius: 4px;
+}
+
+.contact-form-box textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.copyright {
+    text-align: center;
+    font-size: 0.8em;
+    padding-top: 20px;
+    color: #666;
+}
+
+/* --- Ampliación de Imagen (Modal/Lightbox) --- */
+.modal {
+    display: none; /* Oculto por defecto */
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.9); /* Fondo semi-transparente */
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 900px;
+    max-height: 90vh; /* Para que la imagen no ocupe toda la altura */
+    object-fit: contain; /* Asegura que la imagen se vea completa */
+    animation-name: zoom;
+    animation-duration: 0.6s;
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 35px;
+    color: var(--color-primary);
+    font-size: 40px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.modal-close:hover,
+.modal-close:focus {
+    color: var(--color-accent);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Animación para el modal */
+@keyframes zoom {
+    from {transform: scale(0.1)}
+    to {transform: scale(1)}
+}
+
+/* --- Media Queries para Responsividad (Mobile) --- */
+@media (max-width: 768px) {
+    
+    .section-padding {
+        padding: 40px 0;
+    }
+    
+    /* Header */
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .header-content nav ul {
+        padding-top: 10px;
+        justify-content: center;
+    }
+    
+    .header-content nav ul li a {
+        margin: 0 10px;
+    }
+    
+    /* Main */
+    .main-section {
+        padding-top: 100px;
+    }
+    
+    .main-content h2 {
+        font-size: 2.5em;
+    }
+    
+    /* Proyectos - Primera Sección (1 Columna en Móvil) */
+    .project-large-box {
+        flex-direction: column;
+    }
+
+    .project-large-box .project-image,
+    .project-large-box .project-info {
+        width: 100%;
+    }
+    
+    /* Proyectos - Segunda y Tercera Sección */
+    /* El grid-3col ya usa auto-fit y minmax, por lo que se ajustará automáticamente a 1 o 2 columnas si es necesario */
+    
+    /* Sobre Mí */
+    .about-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .profile-photo {
+        margin-bottom: 20px;
+    }
+    
+    /* Footer */
+    .footer-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    
+    .contact-form-box {
+        width: 100%;
+        margin-top: 20px;
+    }
+    
+}
